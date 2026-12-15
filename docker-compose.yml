@@ -4,15 +4,7 @@ services:
       context: ./backend
       dockerfile: Dockerfile
     # Host networking: the API is reachable at http://localhost:5000
-    # (no port mapping needed - the container shares the host's network).
     network_mode: host
-    volumes:
-      # Source is mounted read-only: the app runs as a non-root user
-      # (see Dockerfile) and an RCE in the app cannot overwrite the code.
-      - ./backend:/app:ro
-      # Writable runtime state only: SQLite DB + uploaded files.
-      - backend-instance:/app/instance
-      - backend-uploads:/app/uploads
     restart: always
 
   frontend:
@@ -21,17 +13,8 @@ services:
       dockerfile: Dockerfile
     # Host networking: the UI is reachable at http://localhost:3000
     network_mode: host
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
     environment:
       - HOST=0.0.0.0
-      - CHOKIDAR_USEPOLLING=true
-      - WDS_SOCKET_PORT=0
     depends_on:
       - backend
     restart: always
-
-volumes:
-  backend-instance:
-  backend-uploads:
