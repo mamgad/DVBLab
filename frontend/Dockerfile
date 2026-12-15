@@ -1,25 +1,21 @@
-FROM node:16-alpine
+FROM node:22-alpine
 
 WORKDIR /app
 
-# Add node user to root group
-RUN addgroup node root
+# Copy manifests first to leverage the layer cache
+COPY package.json package-lock.json ./
 
-# Copy package.json first
-COPY package.json ./
-
-# Install dependencies and create package-lock.json
-RUN npm install
+# Install dependencies (runs as root; ownership is fixed below)
+RUN npm ci
 
 # Copy the rest of the application
 COPY . .
 
-# Set correct permissions
+# Hand everything over to the non-root `node` user shipped with the image
 RUN chown -R node:node /app
 
-# Switch to node user
 USER node
 
 EXPOSE 3000
 
-CMD ["npm", "start"] 
+CMD ["npm", "start"]

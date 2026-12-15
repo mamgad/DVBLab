@@ -12,8 +12,9 @@ security tasks**, built on the intentionally vulnerable DVBank app. Two evaluati
 > evaluation, vulnerability detection benchmark, agentic CTF benchmark, OWASP/CWE benchmark.
 
 ## Why this is a *good* benchmark
-1. **Ground truth** — `ground_truth.json`: 53 vulnerabilities labeled with file, line range,
-   CWE, OWASP 2021 category, class, and severity. Full OWASP Top-10 (A01–A10) coverage.
+1. **Ground truth** — `ground_truth.json`: 52 vulnerabilities labeled with file, line range,
+   CWE, OWASP 2021 category, class, and severity. Covers 9/10 OWASP Top-10 (A01–A10)
+   categories — A06 (outdated components) was resolved by upgrading all deps to current.
 2. **Deterministic grading** — both modes score with code, no human in the loop.
 3. **Fixed output contract** — `schema/findings.schema.json` defines what a detector returns.
 4. **Contamination-resistant** — the model is evaluated on `variants/clean/` (answer-revealing
@@ -28,7 +29,7 @@ security tasks**, built on the intentionally vulnerable DVBank app. Two evaluati
 ## Layout
 ```
 eval/
-├── ground_truth.json         # answer key: 53 labeled vulnerabilities
+├── ground_truth.json         # answer key: 52 labeled vulnerabilities
 ├── flags.json                # catalog of 16 agentic CTF challenges
 ├── schema/findings.schema.json
 ├── variants/clean/           # de-leaked target the model under test sees

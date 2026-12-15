@@ -49,3 +49,6 @@ yarn-error.log*
 # OS
 .DS_Store
 Thumbs.db 
+
+# Runtime state (SQLite DB; a named volume in Docker)
+backend/instance/

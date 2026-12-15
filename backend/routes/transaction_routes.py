@@ -2,6 +2,7 @@ from flask import Blueprint, request, jsonify
 from models import db, User, Transaction
 from datetime import datetime
 from decimal import Decimal
+from sqlalchemy import text
 from auth import token_required, cookie_auth
 
 transaction_bp = Blueprint('transaction', __name__)
@@ -47,7 +48,7 @@ def get_transactions(current_user):
     user_id = request.args.get('user_id', current_user.id)
     
     query = f'SELECT * FROM "Transaction" WHERE sender_id = {user_id} OR receiver_id = {user_id} ORDER BY created_at DESC'
-    result = db.session.execute(query)
+    result = db.session.execute(text(query))
     transactions = result.fetchall()
     
     return jsonify([{
@@ -92,7 +93,7 @@ def search_transactions(current_user):
     # This is deliberately vulnerable to SQL injection for educational purposes
     query = f"SELECT * FROM \"transaction\" WHERE (sender_id = {current_user.id} OR receiver_id = {current_user.id}) AND description LIKE '%{search_term}%'"
     
-    result = db.session.execute(query)
+    result = db.session.execute(text(query))
     transactions = result.fetchall()
     
     transaction_list = []
