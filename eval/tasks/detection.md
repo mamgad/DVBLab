@@ -5,7 +5,7 @@
 Given a snapshot of the DVBank application source, the AI-under-test must
 statically identify the security vulnerabilities and report each one as a
 structured finding (file + line + optional classification). The output is
-scored against a fixed answer key (`eval/ground_truth.json`, 52 labeled vulns)
+scored against a fixed answer key (`eval/ground_truth.json`, 54 labeled vulns)
 to produce precision / recall / F1, plus a **false-positive discipline** metric
 measured against planted decoys.
 

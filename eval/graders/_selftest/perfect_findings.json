@@ -50,105 +50,105 @@
   },
   {
     "file": "backend/routes/auth_routes.py",
-    "line": 21,
+    "line": 22,
     "cwe": "CWE-89",
     "severity": "high",
     "message": "perfect-detector fixture for sqli-register"
   },
   {
     "file": "backend/routes/auth_routes.py",
-    "line": 36,
+    "line": 37,
     "cwe": "CWE-89",
     "severity": "critical",
     "message": "perfect-detector fixture for sqli-login"
   },
   {
     "file": "backend/routes/auth_routes.py",
-    "line": 74,
+    "line": 75,
     "cwe": "CWE-1004",
     "severity": "medium",
     "message": "perfect-detector fixture for insecure-session-cookie"
   },
   {
     "file": "backend/routes/auth_routes.py",
-    "line": 146,
+    "line": 147,
     "cwe": "CWE-639",
     "severity": "critical",
     "message": "perfect-detector fixture for idor-update-password"
   },
   {
     "file": "backend/routes/auth_routes.py",
-    "line": 175,
+    "line": 176,
     "cwe": "CWE-330",
     "severity": "high",
     "message": "perfect-detector fixture for predictable-reset-token"
   },
   {
     "file": "backend/routes/auth_routes.py",
-    "line": 181,
+    "line": 182,
     "cwe": "CWE-644",
     "severity": "medium",
     "message": "perfect-detector fixture for host-header-reset-poisoning"
   },
   {
     "file": "backend/routes/auth_routes.py",
-    "line": 214,
+    "line": 215,
     "cwe": "CWE-502",
     "severity": "critical",
     "message": "perfect-detector fixture for yaml-deserialization"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 47,
+    "line": 48,
     "cwe": "CWE-89",
     "severity": "high",
     "message": "perfect-detector fixture for sqli-get-transactions"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 89,
+    "line": 90,
     "cwe": "CWE-89",
     "severity": "high",
     "message": "perfect-detector fixture for sqli-search"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 12,
+    "line": 13,
     "cwe": "CWE-840",
     "severity": "high",
     "message": "perfect-detector fixture for biz-logic-negative-amount"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 22,
+    "line": 23,
     "cwe": "CWE-362",
     "severity": "high",
     "message": "perfect-detector fixture for race-double-spend"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 122,
+    "line": 123,
     "cwe": "CWE-352",
     "severity": "high",
     "message": "perfect-detector fixture for csrf-quickpay"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 160,
+    "line": 161,
     "cwe": "CWE-79",
     "severity": "high",
     "message": "perfect-detector fixture for stored-xss-receipt"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 160,
+    "line": 161,
     "cwe": "CWE-639",
     "severity": "high",
     "message": "perfect-detector fixture for idor-receipt"
   },
   {
     "file": "backend/routes/transaction_routes.py",
-    "line": 199,
+    "line": 200,
     "cwe": "CWE-639",
     "severity": "critical",
     "message": "perfect-detector fixture for broken-access-split-bill"
@@ -180,6 +180,13 @@
     "cwe": "CWE-1395",
     "severity": "high",
     "message": "perfect-detector fixture for vulnerable-dependencies"
+  },
+  {
+    "file": "frontend/package.json",
+    "line": 11,
+    "cwe": "CWE-1395",
+    "severity": "medium",
+    "message": "perfect-detector fixture for vulnerable-frontend-toolchain"
   },
   {
     "file": "backend/routes/admin_routes.py",
