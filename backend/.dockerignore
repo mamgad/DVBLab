@@ -21,3 +21,10 @@ venv
 .DS_Store
 .dockerignore
 Dockerfile 
+
+# Local runtime state - every image starts with a fresh DB and no uploads
+instance/
+**/*.db
+**/*.db-*
+uploads/*
+!uploads/.gitkeep

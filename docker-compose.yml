@@ -3,18 +3,17 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    # Host networking: the API is reachable at http://localhost:5000
-    network_mode: host
+    # Bridge networking, published on loopback only (not reachable from the LAN)
+    ports:
+      - "127.0.0.1:5000:5000"
     restart: always
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    # Host networking: the UI is reachable at http://localhost:3000
-    network_mode: host
-    environment:
-      - HOST=0.0.0.0
+    ports:
+      - "127.0.0.1:3000:3000"
     depends_on:
       - backend
     restart: always

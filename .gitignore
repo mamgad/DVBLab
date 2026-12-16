@@ -50,5 +50,5 @@ yarn-error.log*
 .DS_Store
 Thumbs.db 
 
-# Runtime state (SQLite DB; a named volume in Docker)
+# Runtime state (SQLite DB written by Flask-SQLAlchemy)
 backend/instance/
