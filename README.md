@@ -57,7 +57,7 @@ This project helps you master:
 ## 🛠️ Technology Stack
 
 ### Backend
-- Python 3.9+
+- Python 3.11+
 - Flask Framework
 - SQLAlchemy ORM
 - JWT Authentication
@@ -105,7 +105,7 @@ Each module contains:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.9 or higher
+- Python 3.11 or higher
 - Node.js 22 or higher
 - Docker and Docker Compose (optional)
 - Git
