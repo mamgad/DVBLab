@@ -59,6 +59,19 @@ const AdminPanel = () => {
     }
   };
 
+  // VULNERABLE: Storing sensitive data in localStorage
+  // eslint-disable-next-line no-unused-vars
+  const handleAdminLogin = (adminToken, userData) => {
+    localStorage.setItem('admin_token', adminToken);
+    localStorage.setItem('admin_user', JSON.stringify(userData));
+    localStorage.setItem('admin_permissions', JSON.stringify({
+      canDeleteUsers: true,
+      canViewPasswords: true,
+      canExportData: true
+    }));
+    localStorage.setItem('session_secret', 'admin_master_key_2024');
+  };
+
   // VULNERABLE: Loading content from URL parameter without validation (DOM-based XSS)
   const loadNotesFromUrl = () => {
     const params = new URLSearchParams(window.location.search);
@@ -66,6 +79,21 @@ const AdminPanel = () => {
     if (notesParam) {
       setUserNotes(notesParam);
     }
+  };
+
+  // VULNERABLE: Using document.write
+  // eslint-disable-next-line no-unused-vars
+  const printReport = (reportData) => {
+    const printWindow = window.open('', '_blank');
+    printWindow.document.write(`
+      <html>
+        <head><title>Report</title></head>
+        <body>
+          <h1>Admin Report</h1>
+          <div>${reportData}</div>
+        </body>
+      </html>
+    `);
   };
 
   // VULNERABLE: innerHTML assignment
