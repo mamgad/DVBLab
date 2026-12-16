@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { API_BASE_URL } from '../config';
 
 const TransactionList = ({ userId }) => {
@@ -8,7 +8,7 @@ const TransactionList = ({ userId }) => {
   const [searchTerm, setSearchTerm] = useState('');
   const [isSearching, setIsSearching] = useState(false);
 
-  const fetchTransactions = async () => {
+  const fetchTransactions = useCallback(async () => {
     try {
       setLoading(true);
       const response = await fetch(`${API_BASE_URL}/api/transactions?user_id=${userId}`, {
@@ -29,7 +29,7 @@ const TransactionList = ({ userId }) => {
     } finally {
       setLoading(false);
     }
-  };
+  }, [userId]);
 
   const searchTransactions = async () => {
     try {
@@ -57,7 +57,7 @@ const TransactionList = ({ userId }) => {
 
   useEffect(() => {
     fetchTransactions();
-  }, [userId]);
+  }, [fetchTransactions]);
 
   const handleSearch = (e) => {
     e.preventDefault();

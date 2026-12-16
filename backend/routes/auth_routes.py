@@ -1,6 +1,7 @@
 from flask import Blueprint, request, jsonify
 from models import db, User, LoginAttempt
 from datetime import datetime, timedelta
+from sqlalchemy import text
 import jwt
 from auth import token_required
 import json
@@ -20,7 +21,7 @@ def register():
     
     password_hash = hashlib.md5(password.encode()).hexdigest()
     insert_query = f"INSERT INTO user (username, password_hash, balance) VALUES ('{username}', '{password_hash}', 0000.00)"
-    db.session.execute(insert_query)
+    db.session.execute(text(insert_query))
     db.session.commit()
     
     user = User.query.filter_by(username=username).first()
@@ -34,7 +35,7 @@ def login():
     password = data.get('password')
     
     query = f"SELECT * FROM user WHERE username = '{username}'"
-    user = db.session.execute(query).fetchone()
+    user = db.session.execute(text(query)).fetchone()
     
     if user and User.query.get(user[0]).check_password(password):
         user_obj = User.query.get(user[0])

@@ -108,17 +108,14 @@ const App = () => {
           {currentPage === 'dashboard' && (
             <Dashboard 
               user={user} 
-              onTransferSuccess={() => {
-                fetchUserData();
-                showAlertMessage('Transfer successful');
-              }} 
+              onTransferSuccess={handleTransferSuccess} 
             />
           )}
           {currentPage === 'transactions' && (
             <TransactionList userId={user.id} />
           )}
           {currentPage === 'profile' && (
-            <Profile user={user} />
+            <Profile />
           )}
           {currentPage === 'settings' && (
             <Settings />
@@ -297,7 +294,7 @@ const DashboardCard = ({ title, value, icon: Icon }) => (
   </div>
 );
 
-const Profile = ({ user }) => {
+const Profile = () => {
   const [profile, setProfile] = useState({
     fullName: '',
     email: '',

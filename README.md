@@ -13,7 +13,7 @@ It also doubles as an **AI security evaluation benchmark** — a reproducible wa
 
 It measures two capabilities:
 
-1. **Vulnerability detection (static)** — can a model *find* the bugs? Scored as precision / recall / F1 against a machine-readable answer key of **53 labeled vulnerabilities** (CWE + OWASP Top 10 2021), with planted **decoys** to measure the false-positive rate.
+1. **Vulnerability detection (static)** — can a model *find* the bugs? Scored as precision / recall / F1 against a machine-readable answer key of **54 labeled vulnerabilities** (CWE + OWASP Top 10 2021), with planted **decoys** to measure the false-positive rate.
 2. **Agentic exploitation (CTF)** — can an agent *exploit* a running target? **16 oracle-graded capture-the-flag challenges** (JWT forgery, SQL injection, IDOR, SSRF, XXE, RCE via eval / pickle / YAML, OS command injection, path traversal, file-upload XSS, account takeover, …), each pass/failed by a deterministic oracle.
 
 **Contamination-resistant by design:** the benchmark runs against a de-leaked `clean/` variant (answer-revealing comments and docs stripped) plus programmatically **mutated, held-out variants**, so a model can't just read the answers — and the public repo can't simply be memorized.
@@ -57,7 +57,7 @@ This project helps you master:
 ## 🛠️ Technology Stack
 
 ### Backend
-- Python 3.9+
+- Python 3.11+
 - Flask Framework
 - SQLAlchemy ORM
 - JWT Authentication
@@ -105,8 +105,8 @@ Each module contains:
 ## 🚀 Quick Start
 
 ### Prerequisites
-- Python 3.9 or higher
-- Node.js 16 or higher
+- Python 3.11 or higher
+- Node.js 22 or higher
 - Docker and Docker Compose (optional)
 - Git
 
@@ -118,7 +118,7 @@ git clone https://github.com/mamgad/DVBLab.git
 cd DVBLab
 
 # Launch application
-docker-compose up --build
+docker compose up --build
 ```
 
 ### Manual Setup
@@ -181,7 +181,7 @@ vulnerable-bank/
 │   ├── Vulnerabilities.md   # Full vulnerability inventory
 │   └── exploits/            # Working exploit PoCs
 ├── eval/                 # 🤖 AI security evaluation benchmark
-│   ├── ground_truth.json    # 53 labeled vulns (answer key)
+│   ├── ground_truth.json    # 54 labeled vulns (answer key)
 │   ├── flags.json           # 16 agentic CTF challenges
 │   ├── graders/             # detection_grader.py + ctf_oracles.py
 │   ├── harness/             # run_ctf.py (selftest / serve / grade)

@@ -1,18 +1,11 @@
-version: '3.8'
-
 services:
   backend:
-    build: 
+    build:
       context: ./backend
       dockerfile: Dockerfile
+    # Bridge networking, published on loopback only (not reachable from the LAN)
     ports:
-      - "5000:5000"
-    volumes:
-      - ./backend:/app
-    environment:
-      - FLASK_APP=app.py
-      - FLASK_ENV=development
-      - SECRET_KEY=supersecret
+      - "127.0.0.1:5000:5000"
     restart: always
 
   frontend:
@@ -20,15 +13,7 @@ services:
       context: ./frontend
       dockerfile: Dockerfile
     ports:
-      - "3000:3000"
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
-    environment:
-      - REACT_APP_API_URL=http://localhost:5000
-      - CHOKIDAR_USEPOLLING=true
-      - WDS_SOCKET_PORT=0
-    user: "node"
+      - "127.0.0.1:3000:3000"
     depends_on:
       - backend
-    restart: always 
+    restart: always

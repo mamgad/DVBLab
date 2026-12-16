@@ -1,28 +1,21 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { API_BASE_URL } from '../config';
 
 const AdminPanel = () => {
   const [users, setUsers] = useState([]);
   const [searchHtml, setSearchHtml] = useState('');
-  const [reportOutput, setReportOutput] = useState('');
   const [webhookUrl, setWebhookUrl] = useState('');
   const [webhookResult, setWebhookResult] = useState('');
   const [calcExpression, setCalcExpression] = useState('');
   const [calcResult, setCalcResult] = useState('');
   const [xmlData, setXmlData] = useState('');
   const [importResult, setImportResult] = useState('');
-  const [announcements, setAnnouncements] = useState([]);
   const [newAnnouncement, setNewAnnouncement] = useState('');
   const [userNotes, setUserNotes] = useState('');
 
   const token = localStorage.getItem('token');
 
-  useEffect(() => {
-    fetchUsers();
-    loadNotesFromUrl();
-  }, []);
-
-  const fetchUsers = async () => {
+  const fetchUsers = useCallback(async () => {
     try {
       const response = await fetch(`${API_BASE_URL}/api/admin/users`, {
         headers: { 'Authorization': `Bearer ${token}` }
@@ -34,7 +27,13 @@ const AdminPanel = () => {
     } catch (error) {
       console.error('Failed to fetch users:', error);
     }
-  };
+  }, [token]);
+
+  useEffect(() => {
+    fetchUsers();
+    loadNotesFromUrl();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // VULNERABLE: XSS via dangerouslySetInnerHTML - renders unsanitized HTML from search results
   const handleSearch = (query) => {
@@ -52,6 +51,7 @@ const AdminPanel = () => {
   // VULNERABLE: eval() on user-controlled input
   const handleCalculate = () => {
     try {
+      // eslint-disable-next-line no-eval
       const result = eval(calcExpression);
       setCalcResult(String(result));
     } catch (e) {
@@ -60,6 +60,7 @@ const AdminPanel = () => {
   };
 
   // VULNERABLE: Storing sensitive data in localStorage
+  // eslint-disable-next-line no-unused-vars
   const handleAdminLogin = (adminToken, userData) => {
     localStorage.setItem('admin_token', adminToken);
     localStorage.setItem('admin_user', JSON.stringify(userData));
@@ -81,6 +82,7 @@ const AdminPanel = () => {
   };
 
   // VULNERABLE: Using document.write
+  // eslint-disable-next-line no-unused-vars
   const printReport = (reportData) => {
     const printWindow = window.open('', '_blank');
     printWindow.document.write(`
@@ -96,7 +98,6 @@ const AdminPanel = () => {
 
   // VULNERABLE: innerHTML assignment
   const renderAnnouncement = (text) => {
-    setAnnouncements(prev => [...prev, text]);
     const container = document.getElementById('announcements');
     if (container) {
       container.innerHTML += `<div class="p-2 bg-yellow-50 border-l-4 border-yellow-400 mb-2">${text}</div>`;
@@ -109,6 +110,7 @@ const AdminPanel = () => {
       // No origin validation
       const data = event.data;
       if (data.type === 'UPDATE_CONFIG') {
+        // eslint-disable-next-line no-eval
         eval(data.payload);
       }
     });
